@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="AlignedCut: Visual Concepts Discovery on Brain-Guided Universal Feature Space - discovering shared visual concepts across CLIP, DINO, and MAE.">
+  <meta name="keywords" content="AlignedCut, Visual Concepts, Spectral Clustering, Normalized Cut, Brain-Guided, Feature Alignment, CLIP, DINO, MAE">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlignedCut: Visual Concepts Discovery on Brain-Guided Universal Feature Space</title>
+
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.ico">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+
+  <!-- MathJax for LaTeX rendering -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- Table of Contents Navigation - Always on top -->
+<nav id="toc-nav" class="toc-navbar" style="position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 99999; background: #ffffff; padding: 0.75rem 0; border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
+  <div class="toc-container" style="max-width: 1200px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: center; align-items: center;">
+    <ul class="toc-menu" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: row; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#overview" class="toc-link"><i class="fas fa-home" style="margin-right: 0.5rem;"></i>Overview</a></li>
+      <!-- <li style="display: inline-block; margin: 0; padding: 0;"><a href="#motivation" class="toc-link"><i class="fas fa-lightbulb" style="margin-right: 0.5rem;"></i>Motivation</a></li> -->
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#key-problem" class="toc-link"><i class="fas fa-question-circle" style="margin-right: 0.5rem;"></i>Key Problem</a></li>
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#channel-alignment" class="toc-link"><i class="fas fa-link" style="margin-right: 0.5rem;"></i>Channel Alignment</a></li>
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#spectral-clustering" class="toc-link"><i class="fas fa-project-diagram" style="margin-right: 0.5rem;"></i>Spectral Clustering</a></li>
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#visual-concepts" class="toc-link"><i class="fas fa-images" style="margin-right: 0.5rem;"></i>Visual Concepts</a></li>
+      <!-- <li style="display: inline-block; margin: 0; padding: 0;"><a href="#summary" class="toc-link"><i class="fas fa-list" style="margin-right: 0.5rem;"></i>Summary</a></li> -->
+      <!-- <li style="display: inline-block; margin: 0; padding: 0;"><a href="#resources" class="toc-link"><i class="fas fa-external-link-alt" style="margin-right: 0.5rem;"></i>Resources</a></li> -->
+    </ul>
+  </div>
+</nav>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+    </div>
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">AlignedCut</h1>
+          <h2 class="subtitle is-4" style="margin-top: 0.5rem;">Visual Concepts Discovery on Brain-Guided Universal Feature Space</h2>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://huzeyann.github.io" target="_blank">Huzheng Yang</a> · </span>
+            <span class="author-block">
+              <a href="https://www.med.upenn.edu/apps/faculty/index.php/g275/p10656" target="_blank">James Gee</a> · </span>
+            <span class="author-block">
+              <a href="https://www.cis.upenn.edu/~jshi" target="_blank">Jianbo Shi</a>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">University of Pennsylvania</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2406.18344" class="external-link button is-normal is-rounded is-dark" target="_blank">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://penno365-my.sharepoint.com/:p:/g/personal/huze_upenn_edu/EdPlbbmV3Q9DmXKRIElcw5ABhOnNQctJSky6jcN7Au0elg?e=snyVLo"
+                   class="external-link button is-normal is-rounded is-dark" target="_blank">
+                  <span class="icon">
+                    <i class="fas fa-file-powerpoint"></i>
+                  </span>
+                  <span>Slides</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="overview" class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <h2 class="title is-3 has-text-centered" style="margin-bottom: 1.5rem;">Overview</h2>
+      <div class="content has-text-justified" style="padding: 0 2rem;">
+        <p style="margin-bottom: 1rem;">
+          Modern vision models such as CLIP, DINO, and MAE learn rich internal representations, but <strong>their feature spaces are not directly comparable</strong>. Channels from different architectures and layers often encode similar information but live in different coordinate systems.
+        </p>
+        <p style="margin-bottom: 1rem;">
+          <strong>AlignedCut</strong> discovers shared visual concepts across models by combining two ideas:
+        </p>
+        <ol style="margin-left: 2rem; margin-bottom: 1rem;">
+          <li><strong>Channel Alignment</strong> — Align feature channels from different networks into a <strong>brain-guided universal feature space</strong>.</li>
+          <li><strong>Normalized Cut Spectral Clustering</strong> — Apply spectral clustering in the aligned space to reveal recurring visual concepts.</li>
+        </ol>
+        <p>
+          The resulting concepts expose <strong>how visual information is organized across models and layers</strong>, e.g., figure–ground visual concepts and category-specific visual concepts.
+        </p>
+        <p class="has-text-centered" style="margin-top: 1.5rem; font-style: italic;">
+          Normalized Cut + Channel Align → Visual Concepts
+        </p>
+      </div>
+      <!-- Placeholder for Slide 2 overview figure -->
+      <div class="has-text-centered" style="margin-top: 2rem;">
+        <img src="./static/images/figures/overview.png" alt="AlignedCut pipeline overview (Slide 2)" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- <section id="motivation" class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Motivation</h2>
+
+    <div class="box" style="margin-bottom: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <div class="content has-text-justified">
+        <h3 class="title is-4">Why spectral clustering?</h3>
+        <p>
+          Normalized Cut is a classic spectral clustering method that discovers grouping structure in an affinity graph. It produces eigenvectors that capture large-scale structure in the data. Historically, it was used for unsupervised image segmentation based on pixel similarity.
+        </p>
+        <p>
+          Slide 3 illustrates this idea: eigenvectors reveal coherent image regions without supervision.
+        </p>
+        <p>
+          With modern deep features, the same technique becomes significantly more powerful. Instead of pixel features, we build the affinity graph from <strong>deep model features</strong> (e.g., DINOv2 tokens). This allows spectral clustering to uncover semantic structures in learned representations.
+        </p>
+        <p>
+          Slide 6 shows this modern formulation, where the affinity graph is constructed from DINO features rather than raw pixels.
+        </p>
+      </div>
+    </div>
+
+    <div class="box" style="margin-bottom: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <div class="content has-text-justified">
+        <h3 class="title is-4">Spectral-tSNE visualization</h3>
+        <p>
+          To visualize the structure of spectral embeddings, we use <strong>spectral-tSNE</strong>.
+        </p>
+        <p style="margin-bottom: 0.5rem;"><strong>Procedure:</strong></p>
+        <ol style="margin-left: 2rem; margin-bottom: 1rem;">
+          <li>Compute Normalized Cut eigenvectors</li>
+          <li>Embed eigenvectors with t-SNE</li>
+          <li>Map 3D coordinates to RGB colors</li>
+        </ol>
+        <p>
+          This produces color maps where <strong>color similarity reflects embedding similarity</strong>. This pipeline is summarized in Slide 7.
+        </p>
+        <p>
+          Importantly, this method works for any token-based representation—including images, text, and video—without training additional models. Slide 8 demonstrates spectral clustering applied to tokens from VideoMAE and Llama models.
+        </p>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<section id="key-problem" class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">The Key Problem</h2>
+    <div class="content has-text-justified">
+      <p>
+        <strong> Not aligned:</strong> Even when models represent similar concepts, their channels are not directly comparable. Distances between features from different models (DINO, CLIP) are not meaningful.
+      </p>
+      <p>
+        <strong> No descriptor:</strong> What does the model hidden units mean? plotting the 768-dimensional feature vector is not informative. We need to find a feature space that each hidden unit has a meaningful descripter.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="channel-alignment" class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Channel Alignment</h2>
+    <p class="content has-text-justified" style="margin-bottom: 2rem;">
+      To enable joint analysis across models, we align feature channels into a shared representation space.
+    </p>
+
+    <div class="box" style="margin-bottom: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <div class="content has-text-justified">
+        <h3 class="title is-4">Brain-guided universal feature space</h3>
+        <p>
+          We use the human visual cortex as a universal reference frame. Given an image:
+        </p>
+        <ol style="margin-left: 2rem; margin-bottom: 1rem;">
+          <li>Extract features from a vision model</li>
+          <li>Predict brain responses scanned while viewing the image</li>
+          <li>Learn a linear transform from model features to brain activation</li>
+        </ol>
+        <p>
+          Once trained, features from different models to be expressed in the <strong>same brain-referenced space</strong>.
+        </p>
+        <div class="has-text-centered" style="margin-top: 2rem;">
+          <img src="./static/images/17.jpg" alt="Channel Alignment" style="width: 70%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+
+    <div class="box" style="margin-bottom: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <div class="content has-text-justified">
+        <h3 class="title is-4">Joining graphs across models</h3>
+        <p>
+          After transforming features to the brain-referenced space, features from different models can be compared.
+        </p>
+        <div class="has-text-centered" style="margin-top: 2rem;">
+          <img src="./static/images/cossim.jpg" alt="Channel Alignment" style="width: 70%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
+          <p>
+            Cosine similarity between features from different models (DINO, CLIP) in the brain-referenced space.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" style="margin-bottom: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <div class="content has-text-justified">
+        <h3 class="title is-4">Descriptor of each hidden unit</h3>
+        <p>
+          Each hidden unit in the brain-referenced space has a meaningful descriptor, e.g., there's low-level brain regions (V1), body-related regions (EBA), face-related regions (FFA).
+        </p>
+        <div class="has-text-centered" style="margin-top: 2rem;">
+          <img src="./static/images/align_figure2.png" alt="Descriptor" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="spectral-clustering" class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Visualize Visual Concepts by Spectral Clustering</h2>
+    <div class="content has-text-justified">
+      <p>
+        Once channels are aligned:
+      </p>
+      <ol style="margin-left: 2rem; margin-bottom: 1rem;">
+        <li>Construct an gigantic joint affinity graph over all layers and models</li>
+        <li>Apply Normalized Cut, with linear complexity Nystrom approximation</li>
+        <li>Visualize the top eigenvectors in 3D RGB cube using spectral-tSNE</li>
+      </ol>
+      <div class="has-text-centered" style="margin-top: 2rem;">
+        <img src="./static/images/before_after_viz.jpg" alt="Spectral Clustering" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visual-concepts" class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Visual Concepts Across Models</h2>
+
+    <div class="box" style="margin-top: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <div class="content has-text-justified">
+        <h3 class="title is-4">Emergence of Figure–Ground Structure</h3>
+        <p>
+          One of the most consistent patterns discovered by AlignedCut is figure–ground separation. In CLIP, DINO, and MAE, foreground and background pixels cluster into distinct spectral groups.
+        </p>
+        <div class="has-text-centered" style="margin-top: 2rem;">
+          <img src="./static/images/fgbg1.png" alt="Figure-Ground" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
+        </div>
+        <p>
+          Across models, the same visual concept Figure-Ground correspond to similar brain activation patterns on brain space.
+        </p>
+        <div class="has-text-centered" style="margin-top: 2rem;">
+          <img src="./static/images/fgbg2.png" alt="Figure-Ground" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <div class="content has-text-justified">
+        <h3 class="title is-4">Emergence of Category Structure</h3>
+        <p>
+          Beyond figure–ground separation, later layers exhibit category-specific clusters.
+        </p>
+        <div class="has-text-centered" style="margin-top: 2rem;">
+          <img src="./static/images/categ1.png" alt="Category" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
+        </div>
+        <p>
+          Across models, the same visual concept Category correspond to similar brain activation patterns on brain space.
+        </p>
+        <div class="has-text-centered" style="margin-top: 2rem;">
+          <img src="./static/images/categ2.png" alt="Category" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <div class="content has-text-justified">
+        <h3 class="title is-4">Tracing Information Through Network Layers</h3>
+        <p>
+          AlignedCut also allows us to visualize how representations evolve through layers in the network. By embedding tokens from all layers into the same brain-referenced space, we can track trajectories of the tokens across layers.
+        </p>
+      
+        <div class="video-container">
+          <video width="100%" controls muted autoplay loop>
+            <source src="./static/videos/move.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+    
+      </div>
+    </div>
+  </div>
+</section>
+  
+<!-- <section id="summary" class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Summary</h2>
+    <div class="content has-text-justified">
+      <p>
+        AlignedCut combines spectral clustering and brain-guided feature alignment to uncover shared visual concepts across deep networks.
+      </p>
+      <p style="margin-bottom: 0.5rem;"><strong>The key contributions are:</strong></p>
+      <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+        <li>A <strong>brain-guided universal feature space</strong> for aligning model channels</li>
+        <li>Joint spectral clustering across <strong>layers and architectures</strong></li>
+        <li>Discovery of recurring visual concepts such as:
+          <ul style="margin-top: 0.5rem;">
+            <li>figure–ground structure</li>
+            <li>semantic categories</li>
+          </ul>
+        </li>
+        <li>Visualization of <strong>representation trajectories through network layers</strong></li>
+      </ul>
+      <p>
+        Together, these results provide a new perspective on how deep vision models organize visual information.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="resources" class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Resources</h2>
+    <div class="has-text-centered">
+      <a href="#" class="button is-normal is-rounded is-dark" style="margin: 0.5rem;">
+        <span class="icon"><i class="fas fa-file-pdf"></i></span>
+        <span>Paper</span>
+      </a>
+      <a href="#" class="button is-normal is-rounded is-dark" style="margin: 0.5rem;">
+        <span class="icon"><i class="fab fa-github"></i></span>
+        <span>Code</span>
+      </a>
+      <a href="#" class="button is-normal is-rounded is-dark" style="margin: 0.5rem;">
+        <span class="icon"><i class="fas fa-database"></i></span>
+        <span>Dataset (NSD / Algonauts)</span>
+      </a>
+    </div>
+  </div>
+</section> -->
+
+
+<!-- 
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link"
+         href="./CVPR_2026_Vibe_Space (9).pdf" target="_blank">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+    </div> 
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This website template is based on the <a
+              href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies website</a>, modified by chatbot coding agents.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer> 
+-->
+
+<script>
+(function() {
+  var videos = document.querySelectorAll('video.autoplay-video');
+  if (!videos.length) return;
+  function tryPlay(v) {
+    v.muted = true;
+    v.play().catch(function() {});
+  }
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) tryPlay(entry.target);
+    });
+  }, { rootMargin: '50px', threshold: 0.1 });
+  videos.forEach(function(v) {
+    tryPlay(v);
+    observer.observe(v);
+  });
+})();
+</script>
+</body>
+</html>
+
