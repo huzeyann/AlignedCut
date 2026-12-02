@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="description"
@@ -19,7 +19,6 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/favicon.ico">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
@@ -28,7 +27,6 @@
   <script src="./static/js/index.js"></script>
 
   <!-- MathJax for LaTeX rendering -->
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
@@ -36,15 +34,15 @@
 <!-- Table of Contents Navigation - Always on top -->
 <nav id="toc-nav" class="toc-navbar" style="position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 99999; background: #ffffff; padding: 0.75rem 0; border-bottom: 1px solid rgba(0, 0, 0, 0.1);">
   <div class="toc-container" style="max-width: 1200px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: center; align-items: center;">
-    <ul class="toc-menu" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: row; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1rem;">
-      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#overview" class="toc-link"><i class="fas fa-home" style="margin-right: 0.5rem;"></i>Overview</a></li>
-      <!-- <li style="display: inline-block; margin: 0; padding: 0;"><a href="#motivation" class="toc-link"><i class="fas fa-lightbulb" style="margin-right: 0.5rem;"></i>Motivation</a></li> -->
-      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#key-problem" class="toc-link"><i class="fas fa-question-circle" style="margin-right: 0.5rem;"></i>Key Problem</a></li>
-      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#channel-alignment" class="toc-link"><i class="fas fa-link" style="margin-right: 0.5rem;"></i>Channel Alignment</a></li>
-      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#spectral-clustering" class="toc-link"><i class="fas fa-project-diagram" style="margin-right: 0.5rem;"></i>Spectral Clustering</a></li>
-      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#visual-concepts" class="toc-link"><i class="fas fa-images" style="margin-right: 0.5rem;"></i>Visual Concepts</a></li>
-      <!-- <li style="display: inline-block; margin: 0; padding: 0;"><a href="#summary" class="toc-link"><i class="fas fa-list" style="margin-right: 0.5rem;"></i>Summary</a></li> -->
-      <!-- <li style="display: inline-block; margin: 0; padding: 0;"><a href="#resources" class="toc-link"><i class="fas fa-external-link-alt" style="margin-right: 0.5rem;"></i>Resources</a></li> -->
+    <ul class="toc-menu" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: row; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0;">
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#" class="toc-link"><i class="fas fa-home" style="margin-right: 0.5rem;"></i>Overview</a></li>
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#colors" class="toc-link"><i class="fas fa-palette" style="margin-right: 0.5rem;"></i>Reading the colors</a></li>
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#why-align" class="toc-link"><i class="fas fa-question-circle" style="margin-right: 0.5rem;"></i>Why align</a></li>
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#method" class="toc-link"><i class="fas fa-project-diagram" style="margin-right: 0.5rem;"></i>The idea</a></li>
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#figure-ground" class="toc-link"><i class="fas fa-object-group" style="margin-right: 0.5rem;"></i>Figure-ground</a></li>
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#categories" class="toc-link"><i class="fas fa-shapes" style="margin-right: 0.5rem;"></i>Categories</a></li>
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#trajectories" class="toc-link"><i class="fas fa-route" style="margin-right: 0.5rem;"></i>Layer by layer</a></li>
+      <li style="display: inline-block; margin: 0; padding: 0;"><a href="#limits" class="toc-link"><i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;"></i>Limits</a></li>
     </ul>
   </div>
 </nav>
@@ -94,6 +92,12 @@
                 </a>
               </span>
               <span class="link-block">
+                <a href="https://ncut-pytorch.readthedocs.io/" class="external-link button is-normal is-rounded is-dark" target="_blank">
+                  <span class="icon"><i class="fas fa-code"></i></span>
+                  <span>Code (ncut-pytorch)</span>
+                </a>
+              </span>
+              <span class="link-block">
                 <a href="https://penno365-my.sharepoint.com/:p:/g/personal/huze_upenn_edu/EdPlbbmV3Q9DmXKRIElcw5ABhOnNQctJSky6jcN7Au0elg?e=snyVLo"
                    class="external-link button is-normal is-rounded is-dark" target="_blank">
                   <span class="icon">
@@ -110,303 +114,658 @@
   </div>
 </section>
 
-<section id="overview" class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <h2 class="title is-3 has-text-centered" style="margin-bottom: 1.5rem;">Overview</h2>
-      <div class="content has-text-justified" style="padding: 0 2rem;">
-        <p style="margin-bottom: 1rem;">
-          Modern vision models such as CLIP, DINO, and MAE learn rich internal representations, but <strong>their feature spaces are not directly comparable</strong>. Channels from different architectures and layers often encode similar information but live in different coordinate systems.
-        </p>
-        <p style="margin-bottom: 1rem;">
-          <strong>AlignedCut</strong> discovers shared visual concepts across models by combining two ideas:
-        </p>
-        <ol style="margin-left: 2rem; margin-bottom: 1rem;">
-          <li><strong>Channel Alignment</strong> — Align feature channels from different networks into a <strong>brain-guided universal feature space</strong>.</li>
-          <li><strong>Normalized Cut Spectral Clustering</strong> — Apply spectral clustering in the aligned space to reveal recurring visual concepts.</li>
-        </ol>
-        <p>
-          The resulting concepts expose <strong>how visual information is organized across models and layers</strong>, e.g., figure–ground visual concepts and category-specific visual concepts.
-        </p>
-        <p class="has-text-centered" style="margin-top: 1.5rem; font-style: italic;">
-          Normalized Cut + Channel Align → Visual Concepts
-        </p>
+<!-- 1. Opening example -->
+<section id="teaser" class="blog-section" style="padding-top: 0.5rem;">
+  <div class="blog-prose">
+    <h2>Do differently trained models see the same things?</h2>
+    <p class="blog-lead">
+      Take one photo, a dog beside a blue ball, and give it to three vision models: CLIP, DINOv2 (DINO for short) and MAE.
+    </p>
+    <p>
+      The three are trained in different ways. CLIP matches images to captions, DINO matches different views of
+      one image, and MAE fills in masked patches. Each is a Vision Transformer with 12 layers.
+      Below, every image patch is colored by the features a layer computes for it, so that patches with similar
+      features get similar colors.
+    </p>
+  </div>
+
+  <figure class="blog-figure">
+    <div class="grid-panels">
+      <div class="grid-panel">
+        <div class="panel-label">Each layer colored on its own</div>
+        <div class="blog-scroll">
+          <img src="./static/images/blog/before_align.png" alt="A photo of a dog and a blue ball, and a grid of 3 models by 12 layers. Each cell shows the photo's patches in strong colors. The dog and ball are visible in most cells, but the colors change from cell to cell.">
+        </div>
       </div>
-      <!-- Placeholder for Slide 2 overview figure -->
-      <div class="has-text-centered" style="margin-top: 2rem;">
-        <img src="./static/images/figures/overview.png" alt="AlignedCut pipeline overview (Slide 2)" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
+      <div class="grid-panel is-ours">
+        <div class="panel-label">All layers colored together, after alignment (AlignedCut)</div>
+        <div class="blog-scroll">
+          <img src="./static/images/blog/after_align_dog.png" alt="The same grid after alignment. Early layers are nearly one flat color each. From CLIP layer 5 and DINO layer 5 on, the dog and the ball share a light blue color.">
+        </div>
       </div>
     </div>
+    <figcaption>
+      <strong>One photo, three models, twelve layers each.</strong>
+      Top: each of the 36 cells has its own coloring.
+      Bottom: all 36 cells share one coloring, so the same color marks the same kind of feature everywhere.
+    </figcaption>
+  </figure>
+
+  <div class="blog-prose">
+    <p>
+      In the top grid, most cells find the dog and the ball. But blue in one cell and green in the next say nothing
+      about each other, so there is no way to tell whether CLIP layer 5 and DINO layer 6 found them in the same way.
+    </p>
+    <p>
+      In the bottom grid the cells can be compared. At CLIP layer 5 and at DINO layer 6, the dog and the ball share
+      one light blue, set apart from the grass.
+    </p>
+    <p>
+      <strong>CLIP, DINO and MAE are trained in three different ways, yet inside they build the same visual concepts.</strong>
+      All three separate figure from ground in their middle layers. In CLIP, object categories follow a few layers later.
+      To see this, we translate every layer of every model into one shared space, with the brain as the reference.
+      We call the method <strong>AlignedCut</strong>.
+    </p>
   </div>
 </section>
 
-<!-- <section id="motivation" class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Motivation</h2>
-
-    <div class="box" style="margin-bottom: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-      <div class="content has-text-justified">
-        <h3 class="title is-4">Why spectral clustering?</h3>
-        <p>
-          Normalized Cut is a classic spectral clustering method that discovers grouping structure in an affinity graph. It produces eigenvectors that capture large-scale structure in the data. Historically, it was used for unsupervised image segmentation based on pixel similarity.
-        </p>
-        <p>
-          Slide 3 illustrates this idea: eigenvectors reveal coherent image regions without supervision.
-        </p>
-        <p>
-          With modern deep features, the same technique becomes significantly more powerful. Instead of pixel features, we build the affinity graph from <strong>deep model features</strong> (e.g., DINOv2 tokens). This allows spectral clustering to uncover semantic structures in learned representations.
-        </p>
-        <p>
-          Slide 6 shows this modern formulation, where the affinity graph is constructed from DINO features rather than raw pixels.
-        </p>
-      </div>
-    </div>
-
-    <div class="box" style="margin-bottom: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-      <div class="content has-text-justified">
-        <h3 class="title is-4">Spectral-tSNE visualization</h3>
-        <p>
-          To visualize the structure of spectral embeddings, we use <strong>spectral-tSNE</strong>.
-        </p>
-        <p style="margin-bottom: 0.5rem;"><strong>Procedure:</strong></p>
-        <ol style="margin-left: 2rem; margin-bottom: 1rem;">
-          <li>Compute Normalized Cut eigenvectors</li>
-          <li>Embed eigenvectors with t-SNE</li>
-          <li>Map 3D coordinates to RGB colors</li>
-        </ol>
-        <p>
-          This produces color maps where <strong>color similarity reflects embedding similarity</strong>. This pipeline is summarized in Slide 7.
-        </p>
-        <p>
-          Importantly, this method works for any token-based representation—including images, text, and video—without training additional models. Slide 8 demonstrates spectral clustering applied to tokens from VideoMAE and Llama models.
-        </p>
-      </div>
-    </div>
+<!-- 2. How to read the colors -->
+<section id="colors" class="blog-section">
+  <div class="blog-prose">
+    <h2>How to read the colors</h2>
+    <p>
+      Each small square in the grids is one image patch at one layer. We treat every patch as a node in a graph
+      and connect nodes whose features are similar. Normalized Cut, a classic method from image segmentation,
+      finds the groups in this graph. Its output is a few eigenvectors that work as soft group memberships:
+      nodes in the same group get similar values.
+    </p>
+    <p>
+      To show them, we compress the top 20 eigenvectors to three numbers per patch with t-SNE,
+      and use the three numbers as red, green and blue.
+    </p>
   </div>
-</section> -->
 
-<section id="key-problem" class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">The Key Problem</h2>
-    <div class="content has-text-justified">
-      <p>
-        <strong> Not aligned:</strong> Even when models represent similar concepts, their channels are not directly comparable. Distances between features from different models (DINO, CLIP) are not meaningful.
-      </p>
-      <p>
-        <strong> No descriptor:</strong> What does the model hidden units mean? plotting the 768-dimensional feature vector is not informative. We need to find a feature space that each hidden unit has a meaningful descripter.
-      </p>
+  <figure class="blog-figure is-text-width">
+    <div class="blog-figure-row is-color-row">
+      <video class="autoplay-video" autoplay loop muted playsinline controls preload="metadata" aria-label="A rotating 3D scatter plot of patches. Each dot is colored by its position in the cube.">
+        <source src="./static/videos/tsne3d.mp4" type="video/mp4">
+      </video>
+      <img class="is-plain" src="./static/images/blog/grouping.png" alt="Two photos and their colorings. In a show-jumping photo the rider is red, the horse purple and the background blue. In a street photo three parked cars are orange, the sky light green and the road blue-green." loading="lazy">
     </div>
-  </div>
-</section>
+    <figcaption>
+      <strong>From graph to color.</strong>
+      Left: each dot is a patch, placed in 3D by t-SNE. Its position in the cube is its color.
+      Right: two photos colored this way. The rider (red) and the horse (purple) get nearby colors, far from the blue behind them. The three cars share one orange.
+    </figcaption>
+  </figure>
 
-<section id="channel-alignment" class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Channel Alignment</h2>
-    <p class="content has-text-justified" style="margin-bottom: 2rem;">
-      To enable joint analysis across models, we align feature channels into a shared representation space.
+  <div class="blog-prose">
+    <p>
+      The colors group, but they do not name. Similar colors mean similar features and nothing more.
+      No labels are used, and the method does not know that the red patches are a person.
     </p>
 
-    <div class="box" style="margin-bottom: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-      <div class="content has-text-justified">
-        <h3 class="title is-4">Brain-guided universal feature space</h3>
-        <p>
-          We use the human visual cortex as a universal reference frame. Given an image:
-        </p>
-        <ol style="margin-left: 2rem; margin-bottom: 1rem;">
-          <li>Extract features from a vision model</li>
-          <li>Predict brain responses scanned while viewing the image</li>
-          <li>Learn a linear transform from model features to brain activation</li>
-        </ol>
-        <p>
-          Once trained, features from different models to be expressed in the <strong>same brain-referenced space</strong>.
-        </p>
-        <div class="has-text-centered" style="margin-top: 2rem;">
-          <img src="./static/images/17.jpg" alt="Channel Alignment" style="width: 70%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
-        </div>
-      </div>
-    </div>
-
-    <div class="box" style="margin-bottom: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-      <div class="content has-text-justified">
-        <h3 class="title is-4">Joining graphs across models</h3>
-        <p>
-          After transforming features to the brain-referenced space, features from different models can be compared.
-        </p>
-        <div class="has-text-centered" style="margin-top: 2rem;">
-          <img src="./static/images/cossim.jpg" alt="Channel Alignment" style="width: 70%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
-          <p>
-            Cosine similarity between features from different models (DINO, CLIP) in the brain-referenced space.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <div class="box" style="margin-bottom: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-      <div class="content has-text-justified">
-        <h3 class="title is-4">Descriptor of each hidden unit</h3>
-        <p>
-          Each hidden unit in the brain-referenced space has a meaningful descriptor, e.g., there's low-level brain regions (V1), body-related regions (EBA), face-related regions (FFA).
-        </p>
-        <div class="has-text-centered" style="margin-top: 2rem;">
-          <img src="./static/images/align_figure2.png" alt="Descriptor" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="spectral-clustering" class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Visualize Visual Concepts by Spectral Clustering</h2>
-    <div class="content has-text-justified">
+    <details class="blog-details">
+      <summary>Normalized Cut in formulas</summary>
       <p>
-        Once channels are aligned:
+        For two patches \(i\) and \(j\) with features \(v_i\) and \(v_j\), the edge weight is
+        \(A_{ij} = \exp(\cos(v_i, v_j) - 1)\). Let \(D\) be the diagonal degree matrix, \(D_{ii} = \sum_j A_{ij}\).
+        The embedding \(X\) is made of the top eigenvectors of
       </p>
-      <ol style="margin-left: 2rem; margin-bottom: 1rem;">
-        <li>Construct an gigantic joint affinity graph over all layers and models</li>
-        <li>Apply Normalized Cut, with linear complexity Nystrom approximation</li>
-        <li>Visualize the top eigenvectors in 3D RGB cube using spectral-tSNE</li>
-      </ol>
-      <div class="has-text-centered" style="margin-top: 2rem;">
-        <img src="./static/images/before_after_viz.jpg" alt="Spectral Clustering" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="visual-concepts" class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Visual Concepts Across Models</h2>
-
-    <div class="box" style="margin-top: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-      <div class="content has-text-justified">
-        <h3 class="title is-4">Emergence of Figure–Ground Structure</h3>
-        <p>
-          One of the most consistent patterns discovered by AlignedCut is figure–ground separation. In CLIP, DINO, and MAE, foreground and background pixels cluster into distinct spectral groups.
-        </p>
-        <div class="has-text-centered" style="margin-top: 2rem;">
-          <img src="./static/images/fgbg1.png" alt="Figure-Ground" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
-        </div>
-        <p>
-          Across models, the same visual concept Figure-Ground correspond to similar brain activation patterns on brain space.
-        </p>
-        <div class="has-text-centered" style="margin-top: 2rem;">
-          <img src="./static/images/fgbg2.png" alt="Figure-Ground" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
-        </div>
-      </div>
-    </div>
-
-    <div class="box" style="margin-top: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-      <div class="content has-text-justified">
-        <h3 class="title is-4">Emergence of Category Structure</h3>
-        <p>
-          Beyond figure–ground separation, later layers exhibit category-specific clusters.
-        </p>
-        <div class="has-text-centered" style="margin-top: 2rem;">
-          <img src="./static/images/categ1.png" alt="Category" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
-        </div>
-        <p>
-          Across models, the same visual concept Category correspond to similar brain activation patterns on brain space.
-        </p>
-        <div class="has-text-centered" style="margin-top: 2rem;">
-          <img src="./static/images/categ2.png" alt="Category" style="width: 100%; max-width: 900px; border-radius: 10px;" onerror="this.style.display='none'">
-        </div>
-      </div>
-    </div>
-
-    <div class="box" style="margin-top: 2rem; border: 1px solid #e8e8e8; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-      <div class="content has-text-justified">
-        <h3 class="title is-4">Tracing Information Through Network Layers</h3>
-        <p>
-          AlignedCut also allows us to visualize how representations evolve through layers in the network. By embedding tokens from all layers into the same brain-referenced space, we can track trajectories of the tokens across layers.
-        </p>
-      
-        <div class="video-container">
-          <video width="100%" controls muted autoplay loop>
-            <source src="./static/videos/move.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        </div>
-    
-      </div>
-    </div>
-  </div>
-</section>
-  
-<!-- <section id="summary" class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Summary</h2>
-    <div class="content has-text-justified">
       <p>
-        AlignedCut combines spectral clustering and brain-guided feature alignment to uncover shared visual concepts across deep networks.
+        $$\left(D^{-1/2} A D^{-1/2}\right) X = X \Lambda .$$
       </p>
-      <p style="margin-bottom: 0.5rem;"><strong>The key contributions are:</strong></p>
-      <ul style="margin-left: 2rem; margin-bottom: 1rem;">
-        <li>A <strong>brain-guided universal feature space</strong> for aligning model channels</li>
-        <li>Joint spectral clustering across <strong>layers and architectures</strong></li>
-        <li>Discovery of recurring visual concepts such as:
-          <ul style="margin-top: 0.5rem;">
-            <li>figure–ground structure</li>
-            <li>semantic categories</li>
-          </ul>
-        </li>
-        <li>Visualization of <strong>representation trajectories through network layers</strong></li>
+      <p>
+        Each eigenvector splits the graph a little further, so the first few already give a coarse-to-fine grouping.
+        Reference: Shi and Malik, <em>Normalized Cuts and Image Segmentation</em>, 2000.
+      </p>
+    </details>
+  </div>
+</section>
+
+<!-- 3. Why layers cannot be compared directly -->
+<section id="why-align" class="blog-section">
+  <div class="blog-prose">
+    <h2>Why two layers cannot be compared directly</h2>
+    <p>
+      The graph needs a similarity between any two patches. Inside one layer that is easy: compare the two feature vectors.
+      Across layers or models it fails, because every layer has its own channels.
+      Channel 100 of CLIP layer 5 has nothing to do with channel 100 of DINO layer 6.
+    </p>
+    <p>
+      It is like measuring how close four sentences are, two in Japanese and two in English.
+      Taking one language at a time, you can tell that the two Japanese sentences are close and that the two English ones are close.
+      Across languages you have nothing to go on. Only someone who knows both can see that こんにちは and Hello are the same greeting.
+    </p>
+  </div>
+
+  <figure class="blog-figure is-text-width">
+    <div class="lang-panels">
+      <div class="lang-panel">
+        <div class="panel-label">One language at a time</div>
+        <svg viewBox="0 0 340 196" role="img" aria-label="Two Japanese sentences are linked with distance 0.1. Two English sentences are linked with distance 0.1. Between the languages the distance is infinite.">
+          <text class="group-text" x="86" y="20">JAPANESE</text>
+          <text class="group-text" x="254" y="20">ENGLISH</text>
+          <line class="edge" x1="86" y1="74" x2="86" y2="134"></line>
+          <line class="edge" x1="254" y1="74" x2="254" y2="134"></line>
+          <rect class="chip" x="18" y="34" width="136" height="40" rx="8"></rect>
+          <rect class="chip" x="18" y="134" width="136" height="40" rx="8"></rect>
+          <rect class="chip" x="186" y="34" width="136" height="40" rx="8"></rect>
+          <rect class="chip" x="186" y="134" width="136" height="40" rx="8"></rect>
+          <text class="chip-text" x="86" y="59">こんにちは！</text>
+          <text class="chip-text" x="86" y="159">最近どう？</text>
+          <text class="chip-text" x="254" y="59">Hello!</text>
+          <text class="chip-text" x="254" y="159">How's it going?</text>
+          <text class="dist-text" x="94" y="109">0.1</text>
+          <text class="dist-text" x="262" y="109">0.1</text>
+          <text class="dist-text is-far" x="170" y="61">∞</text>
+          <text class="dist-text is-far" x="170" y="161">∞</text>
+        </svg>
+      </div>
+      <div class="lang-panel">
+        <div class="panel-label">Knowing both languages</div>
+        <svg viewBox="0 0 340 196" role="img" aria-label="The same four sentences. Now the Japanese and English greetings are linked with distance 0.0, and the two questions with distance 0.1.">
+          <text class="group-text" x="86" y="20">JAPANESE</text>
+          <text class="group-text" x="254" y="20">ENGLISH</text>
+          <line class="edge" x1="86" y1="74" x2="86" y2="134"></line>
+          <line class="edge" x1="254" y1="74" x2="254" y2="134"></line>
+          <line class="edge" x1="154" y1="54" x2="186" y2="54"></line>
+          <line class="edge" x1="154" y1="154" x2="186" y2="154"></line>
+          <rect class="chip" x="18" y="34" width="136" height="40" rx="8"></rect>
+          <rect class="chip" x="18" y="134" width="136" height="40" rx="8"></rect>
+          <rect class="chip" x="186" y="34" width="136" height="40" rx="8"></rect>
+          <rect class="chip" x="186" y="134" width="136" height="40" rx="8"></rect>
+          <text class="chip-text" x="86" y="59">こんにちは！</text>
+          <text class="chip-text" x="86" y="159">最近どう？</text>
+          <text class="chip-text" x="254" y="59">Hello!</text>
+          <text class="chip-text" x="254" y="159">How's it going?</text>
+          <text class="dist-text" x="94" y="109">0.1</text>
+          <text class="dist-text" x="262" y="109">0.1</text>
+          <text class="dist-text" x="170" y="46" text-anchor="middle">0.0</text>
+          <text class="dist-text" x="170" y="146" text-anchor="middle">0.1</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>
+      <strong>Distances between four sentences.</strong>
+      Without a shared language, sentences from different languages cannot be compared.
+      With one, all four sit in the same space and the two greetings land on the same spot.
+    </figcaption>
+  </figure>
+
+  <div class="blog-prose">
+    <p>
+      Layers of vision models are in the first situation. On the same images, features from two different models
+      are almost orthogonal, even when the models encode the same things.
+    </p>
+  </div>
+
+  <figure class="blog-figure is-narrow">
+    <img class="is-plain" src="./static/images/blog/cossim_before.jpg" alt="A 36 by 36 matrix of cosine similarity between layers of CLIP, DINO and MAE. Three red blocks sit on the diagonal, one per model. Everything between models is gray, near zero." loading="lazy">
+    <figcaption>
+      <strong>Similarity of features on the same images, before alignment.</strong>
+      Each cell compares two layers. Similarity is high only inside one model. Between models it is near zero.
+    </figcaption>
+  </figure>
+
+  <div class="blog-prose">
+    <p>
+      So every layer has to be translated into a common language before the graph can be built.
+    </p>
+  </div>
+</section>
+
+<!-- 4. The idea -->
+<section id="method" class="blog-section">
+  <div class="blog-prose">
+    <h2>The idea: translate every layer into one shared space</h2>
+    <p>
+      Each layer gets its own linear map into a shared space. To make the 36 maps agree with each other,
+      we train them on one task. From the shared space, a single linear readout has to predict
+      how a person's visual cortex responds to the same image.
+    </p>
+  </div>
+
+  <figure class="blog-figure is-text-width">
+    <div class="align-diagram">
+      <div class="align-stage">
+        <div class="align-stage-label">Features of a layer</div>
+        <div class="align-chips">
+          <span class="align-chip">CLIP · layer 5</span>
+          <span class="align-chip">DINO · layer 6</span>
+          <span class="align-chip">MAE · layer 8</span>
+        </div>
+        <div class="align-stage-note">36 layers, each with its own channels</div>
+      </div>
+      <div class="align-arrow">one linear map per layer</div>
+      <div class="align-stage is-shared">
+        <div class="align-stage-label">Shared space</div>
+        <div class="align-stage-note">the same channels for every layer</div>
+      </div>
+      <div class="align-arrow">one linear readout for all layers</div>
+      <div class="align-stage">
+        <div class="align-stage-label">Brain response</div>
+        <div class="align-stage-note">fMRI of a person looking at the same image</div>
+      </div>
+    </div>
+    <figcaption>
+      <strong>Channel alignment.</strong>
+      The readout to the brain is the same for all layers. A direction in the shared space therefore has to mean
+      the same thing whichever layer it came from.
+    </figcaption>
+  </figure>
+
+  <div class="blog-prose">
+    <p>
+      The brain is a useful reference. Its responses cover every level of vision, from edges to whole objects,
+      so a space trained to predict them keeps what a layer encodes about the image.
+      Its regions also have known roles, so a direction in the shared space can be read by asking which regions it drives.
+    </p>
+    <p>
+      The brain data is fMRI from the Natural Scenes Dataset: one person looking at 10,000 natural images.
+    </p>
+  </div>
+
+  <figure class="blog-figure is-narrow">
+    <img class="is-plain" src="./static/images/blog/channel_brain.jpg" alt="Left: a bar plot of the activation of 768 channels. Right: two flattened maps of the visual cortex, left and right hemisphere, colored red and blue. Arrows labeled linear transform connect the two." loading="lazy">
+    <figcaption>
+      <strong>From channels to cortex.</strong>
+      The two shapes are the left and right visual cortex, flattened. Red is positive activation and blue is negative.
+      The same kind of map appears in the findings below.
+    </figcaption>
+  </figure>
+
+  <div class="blog-prose">
+    <details class="blog-details">
+      <summary>The alignment in formulas</summary>
+      <p>
+        Layer \(i\) gives features \(V_i \in \mathbb{R}^{P \times D_i}\) for \(P\) patches and \(D_i\) channels.
+        We use the output of the attention block, without the residual connection.
+        Each layer has a linear map \(W_i \in \mathbb{R}^{D_i \times D'}\), and its aligned features are \(V_i W_i\).
+      </p>
+      <p>
+        The brain response \(Y\) has one number per voxel. It is predicted from the aligned features, averaged over the \(n\) layers
+        and over patches, with a readout \(\beta_\theta\) and a bias \(\epsilon_\theta\) that all layers share:
+      </p>
+      <p>
+        $$\hat{Y} = \operatorname{AvgPool}_{p}\Big(\frac{1}{n}\sum_{i=1}^{n} V_i W_i\Big)\,\beta_\theta + \epsilon_\theta .$$
+      </p>
+      <p>
+        The training loss is the L1 distance between \(\hat{Y}\) and the measured response.
+      </p>
+    </details>
+
+    <details class="blog-details">
+      <summary>Keeping each layer's own grouping</summary>
+      <p>
+        Brain prediction alone is not enough. After alignment, the features segment images less well than before.
+        So training has a second term. For a batch of patches, take the Normalized Cut eigenvectors
+        before alignment, \(X_b\), and after, \(X_a\), and penalize the difference:
+      </p>
+      <p>
+        $$\mathcal{L}_{\text{eigen}} = \left\lVert X_b X_b^{\top} - X_a X_a^{\top} \right\rVert .$$
+      </p>
+      <p>
+        Pairs of patches that were not connected before alignment get a larger weight.
+        Two smaller terms keep the aligned features zero-centered and their channels decorrelated.
+      </p>
+      <p>
+        The term helps the brain prediction too: the variance explained over all regions rises from 0.188 to 0.196.
+      </p>
+    </details>
+
+    <details class="blog-details">
+      <summary>What the brain adds: one region at a time</summary>
+      <p>
+        The readout says how much each channel matters for each brain region.
+        Clustering with only the top channels of one region gives a different grouping of the same images.
+      </p>
+      <figure class="blog-figure">
+        <div class="blog-scroll">
+          <img src="./static/images/blog/roi_channels.png" alt="Left: a 3D plot of channel activations for three image patches, with the top channels of V1, V4 and EBA marked. Right: six photos of people holding fish, colored four ways, using the channels of V1, V4, EBA or all channels." loading="lazy">
+        </div>
+        <figcaption>
+          <strong>CLIP layer 6, clustered with subsets of channels.</strong>
+          Left: channel activations of three patches, with channels ordered from early to late brain regions.
+          Right: the grouping when only the top channels of V1 (early vision), V4 (mid-level vision) or EBA (bodies) are used, and with all channels.
+        </figcaption>
+      </figure>
+    </details>
+  </div>
+</section>
+
+<!-- 5. One graph, one cut -->
+<section id="one-cut" class="blog-section">
+  <div class="blog-prose">
+    <h2>One graph, one cut</h2>
+    <p>
+      After alignment every layer has the same channels. A patch from CLIP layer 5 and a patch from DINO layer 6
+      can now be compared like two patches of one layer, and the separate graphs join into one.
+    </p>
+  </div>
+
+  <figure class="blog-figure is-text-width">
+    <video class="autoplay-video" autoplay loop muted playsinline controls preload="metadata" aria-label="Two graphs, each linking three pixels to ten channels, slide together until their channel columns coincide and form one graph.">
+      <source src="./static/videos/join_graph.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <strong>Joining two graphs.</strong>
+      Each layer links its pixels (blue) to its channels (pink). Once two layers have the same channels, their graphs become one.
+    </figcaption>
+  </figure>
+
+  <figure class="blog-figure is-narrow">
+    <img class="is-plain" src="./static/images/blog/cossim_after.jpg" alt="The same 36 by 36 similarity matrix after alignment. The blocks between models are now light red instead of gray." loading="lazy">
+    <figcaption>
+      <strong>The same comparison after alignment.</strong>
+      Layers of different models are no longer orthogonal.
+    </figcaption>
+  </figure>
+
+  <div class="blog-prose">
+    <p>
+      We put everything into that one graph: 1,000 ImageNet images, 12 layers and 3 models, about 7 million patches.
+      One Normalized Cut gives one set of eigenvectors, and so one coloring, for all of them.
+    </p>
+  </div>
+
+  <figure class="blog-figure">
+    <div class="blog-scroll">
+      <img src="./static/images/blog/after_align_three.png" alt="Three photos, a dog with a ball, two parrots and a black swan, each shown as a grid of 3 models by 12 layers with one shared coloring. Early layers have one flat color per layer, identical across the three photos. In later layers the animals stand out from the background." loading="lazy">
+    </div>
+    <figcaption>
+      <strong>One coloring for all images, models and layers.</strong>
+      In the first layers of CLIP and DINO, a layer has the same color for every image.
+      From layer 4 on, the colors follow the content of the image.
+    </figcaption>
+  </figure>
+
+  <div class="blog-prose">
+    <details class="blog-details">
+      <summary>Cutting a graph with 7 million nodes</summary>
+      <p>
+        Exact eigenvectors of a graph with \(M\) nodes cost \(O(M^3)\). We solve them on a random subset of
+        \(m = 50{,}000\) nodes, then give every other node the weighted average over its 100 nearest neighbors \(\mathcal{K}_i\) in the subset:
+      </p>
+      <p>
+        $$\tilde{X}_i = \frac{1}{\sum_{k \in \mathcal{K}_i} A_{ki}} \sum_{k \in \mathcal{K}_i} A_{ki}\, X'_k .$$
+      </p>
+      <p>
+        The cost is \(O(m^3 + mM)\). The original Nyström method costs \(O(m^3 + m^2 M)\), because it also makes the eigenvectors orthogonal.
+        The whole cut takes about 10 minutes on one RTX 4090.
+        This solver later became <a href="https://ncut-pytorch.readthedocs.io/" target="_blank">ncut-pytorch</a>.
+      </p>
+    </details>
+  </div>
+</section>
+
+<!-- 6. Finding 1: figure and ground -->
+<section id="figure-ground" class="blog-section">
+  <div class="blog-prose">
+    <h2>Finding 1: all three models separate figure from ground</h2>
+    <p>
+      In the middle layers, foreground objects take one color whatever they are, and the background takes another.
+      This happens at CLIP layer 5, DINO layer 6 and MAE layer 8.
+    </p>
+  </div>
+
+  <figure class="blog-figure">
+    <div class="blog-scroll">
+      <img src="./static/images/blog/fgbg_eig.jpg" alt="Left: flattened brain maps of mean foreground and background activation for CLIP layer 5, DINO layer 6 and MAE layer 8. The three foreground maps look alike, and so do the three background maps. Right: five photos of animals and their colorings in the three layers. The animals are light blue in CLIP and DINO and dark blue in MAE." loading="lazy">
+    </div>
+    <figcaption>
+      <strong>Figure and ground in three models.</strong>
+      Right: five images at the three layers. A goose, a bird, a dog, a turtle and a snake get the same color.
+      Left: the mean features of foreground patches (top) and background patches (bottom), mapped to the visual cortex.
+    </figcaption>
+  </figure>
+
+  <div class="blog-prose">
+    <p>
+      CLIP and DINO even agree on the color of the foreground, a light blue.
+      MAE separates the objects too, but puts them elsewhere in the shared space (dark blue), so its match with the other two is weaker.
+    </p>
+    <p>
+      The grouping does not depend on what the object is. Take a single patch on a person and compare it with all patches
+      of other images: the patches most similar to it are the animals.
+    </p>
+  </div>
+
+  <figure class="blog-figure">
+    <div class="blog-scroll">
+      <img src="./static/images/blog/fgbg.jpg" alt="Left: brain maps of foreground and background activation in CLIP layer 5 with brain regions outlined. Right: five photos with similarity maps. With a reference patch on a person, the animals in the other photos are red. With a reference patch on grass, the backgrounds are red." loading="lazy">
+    </div>
+    <figcaption>
+      <strong>One reference patch, CLIP layer 5.</strong>
+      Right: similarity between the marked patch (ref.) and every patch of five images, for a patch on the foreground (fg) and one on the background (bg).
+      Left: the brain maps of foreground and background features, with the brain regions outlined.
+    </figcaption>
+  </figure>
+
+  <div class="blog-prose">
+    <p>
+      Mapped to the brain, figure and ground are opposites. Foreground patches activate the early visual areas (V1 to V4)
+      and the face area FFA, and they suppress the place areas OPA and PPA. Background patches do the reverse.
+      The three models show the same pattern.
+    </p>
+
+    <details class="blog-details">
+      <summary>The brain regions named here</summary>
+      <figure class="blog-figure">
+        <div class="blog-scroll">
+          <img src="./static/images/blog/supp_rois.jpg" alt="A flattened map of the visual cortex with the regions V1, V2, V3, V4, EBA, FBA, OFA, FFA, OPA, PPA, OWFA and VWFA marked, and one small map per region." loading="lazy">
+        </div>
+      </figure>
+      <ul>
+        <li><strong>V1, V2, V3:</strong> the first stages of vision, with small receptive fields and simple features such as edges. Each has a ventral (v) and a dorsal (d) part.</li>
+        <li><strong>V4:</strong> mid-level vision, more complex patterns over a larger area.</li>
+        <li><strong>EBA, FBA:</strong> bodies.</li>
+        <li><strong>FFA, OFA:</strong> faces.</li>
+        <li><strong>PPA:</strong> scenes and places. <strong>OPA:</strong> navigation and spatial layout.</li>
+        <li><strong>OWFA, VWFA:</strong> written words.</li>
       </ul>
-      <p>
-        Together, these results provide a new perspective on how deep vision models organize visual information.
-      </p>
-    </div>
+    </details>
   </div>
 </section>
 
-<section id="resources" class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Resources</h2>
-    <div class="has-text-centered">
-      <a href="#" class="button is-normal is-rounded is-dark" style="margin: 0.5rem;">
-        <span class="icon"><i class="fas fa-file-pdf"></i></span>
-        <span>Paper</span>
-      </a>
-      <a href="#" class="button is-normal is-rounded is-dark" style="margin: 0.5rem;">
-        <span class="icon"><i class="fab fa-github"></i></span>
-        <span>Code</span>
-      </a>
-      <a href="#" class="button is-normal is-rounded is-dark" style="margin: 0.5rem;">
-        <span class="icon"><i class="fas fa-database"></i></span>
-        <span>Dataset (NSD / Algonauts)</span>
-      </a>
-    </div>
+<!-- 7. Finding 2: categories -->
+<section id="categories" class="blog-section">
+  <div class="blog-prose">
+    <h2>Finding 2: categories come later</h2>
+    <p>
+      A few layers on, the single foreground color has split by category.
+      At CLIP layer 9, birds, reptiles and dogs each have their own color, shared across images.
+    </p>
   </div>
-</section> -->
 
+  <figure class="blog-figure">
+    <div class="blog-scroll">
+      <img src="./static/images/blog/concepts_l9.jpg" alt="Three rows, one per concept. Each row has a brain map of mean activation, a brain map of its spread, a scatter plot of spread against mean, and five example photos with their colorings: water birds in pink, snakes and other reptiles in purple, dogs in light purple." loading="lazy">
+    </div>
+    <figcaption>
+      <strong>Three category concepts at CLIP layer 9.</strong>
+      Right: example images and their colors.
+      Left: each concept's mean features, mapped to the cortex.
+      Middle: the spread of the activation and its relation to the mean. Stronger activation goes with smaller spread.
+    </figcaption>
+  </figure>
 
-<!-- 
-<footer class="footer">
-  <div class="container">
-    <div class="content has-text-centered">
-      <a class="icon-link"
-         href="./CVPR_2026_Vibe_Space (9).pdf" target="_blank">
-        <i class="fas fa-file-pdf"></i>
-      </a>
-    </div> 
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-          <p>
-            This website is licensed under a <a rel="license"
-                                                href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-          <p>
-            This website template is based on the <a
-              href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies website</a>, modified by chatbot coding agents.
-          </p>
-        </div>
+  <div class="blog-prose">
+    <p>
+      Each concept drives the brain differently. The bird concept lowers activity in late visual areas.
+      The reptile concept raises it in early areas and in FFA. The dog concept lowers it in early areas.
+    </p>
+    <p>
+      To find when each kind of concept appears, we score every CLIP layer on two segmentation benchmarks:
+      ImageNet-segmentation, labeled as figure and ground, and PASCAL VOC, labeled with 20 object categories.
+    </p>
+  </div>
+
+  <figure class="blog-figure is-text-width">
+    <div class="chart-legend" aria-hidden="true">
+      <span><span class="chart-key" style="color: #257de0;"></span>Figure vs ground (ImageNet-segmentation)</span>
+      <span><span class="chart-key" style="color: #f47230;"></span>20 object categories (PASCAL VOC)</span>
+    </div>
+    <div class="layer-chart" id="layer-chart" tabindex="0" role="img"
+         data-label-1="Figure vs ground" data-label-2="20 categories"
+         aria-label="Line chart of segmentation score (mIoU) for CLIP layers 0 to 11. The figure-ground score rises to 0.63 at layer 4 and stays near that level until layer 10. The category score is 0.21 at layer 4 and rises to 0.50 at layer 9. Both drop at layer 11. The numbers are in the table below."></div>
+    <figcaption>
+      <strong>Segmentation score of each CLIP layer.</strong>
+      The two benchmarks differ, so compare the shapes of the curves, not their heights.
+      Scores come from spectral clustering on each layer's own features, with class centers set from the ground-truth labels.
+    </figcaption>
+    <details class="blog-details chart-table">
+      <summary>Show the numbers</summary>
+      <div class="blog-table-wrap">
+        <table class="table is-narrow" id="layer-chart-table">
+          <thead>
+            <tr><th>CLIP layer</th><th>Figure vs ground (mIoU)</th><th>20 categories (mIoU)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>0.347</td><td>0.049</td></tr>
+            <tr><td>1</td><td>0.414</td><td>0.082</td></tr>
+            <tr><td>2</td><td>0.457</td><td>0.096</td></tr>
+            <tr><td>3</td><td>0.549</td><td>0.110</td></tr>
+            <tr><td>4</td><td>0.633</td><td>0.214</td></tr>
+            <tr><td>5</td><td>0.626</td><td>0.275</td></tr>
+            <tr><td>6</td><td>0.608</td><td>0.367</td></tr>
+            <tr><td>7</td><td>0.615</td><td>0.417</td></tr>
+            <tr><td>8</td><td>0.661</td><td>0.472</td></tr>
+            <tr><td>9</td><td>0.617</td><td>0.499</td></tr>
+            <tr><td>10</td><td>0.624</td><td>0.492</td></tr>
+            <tr><td>11</td><td>0.377</td><td>0.308</td></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
+    </details>
+  </figure>
+
+  <div class="blog-prose">
+    <p>
+      Figure-ground is in place by layer 4 and is kept from then on.
+      Category information is still low at layer 4 and peaks at layers 9 and 10.
+      Figure-ground emerges before categories.
+    </p>
   </div>
-</footer> 
--->
+</section>
+
+<!-- 8. Finding 3: trajectories -->
+<section id="trajectories" class="blog-section">
+  <div class="blog-prose">
+    <h2>Finding 3: figure and ground part ways in the middle layers</h2>
+    <p>
+      With one space for all layers, a patch can be followed from layer to layer.
+      We flatten the space to 2D and draw each patch's move to the next layer as an arrow.
+    </p>
+  </div>
+
+  <figure class="blog-figure">
+    <video class="autoplay-video" autoplay loop muted playsinline controls preload="metadata" aria-label="Two 2D maps of all patches, colored by layer. Arrows show foreground patches on the left and background patches on the right moving from one CLIP layer to the next.">
+      <source src="./static/videos/move.mp4" type="video/mp4">
+    </video>
+    <figcaption>
+      <strong>Patches moving through CLIP, one layer per step.</strong>
+      Each dot is a patch, colored by its layer. The arrows follow foreground patches (left) and background patches (right).
+    </figcaption>
+  </figure>
+
+  <div class="blog-prose">
+    <p>
+      Each early layer sits on its own island at the rim, with foreground and background patches together.
+      The late layers share the large region in the center, and there foreground and background occupy different parts.
+    </p>
+    <p>
+      The split happens between layers 3 and 4 in CLIP, and between layers 4 and 5 in DINO.
+      For CLIP we measured it. Of the foreground patches near A1 in layer 3, 44% arrive near B0 in layer 4.
+      Of the background patches, 16% do. From A4 to B4 it is the other way round: 36% of the background patches and 6% of the foreground patches.
+    </p>
+  </div>
+
+  <figure class="blog-figure">
+    <div class="blog-scroll">
+      <img src="./static/images/blog/transition_matrix.jpg" alt="Left: a 2D map with five marked regions in CLIP layer 3, A0 to A4, and five in layer 4, B0 to B4. Right: two 5 by 5 tables of transition probability, one for foreground patches and one for background patches. Foreground patches go mostly to B0. Background patches go mostly to B3 and B4." loading="lazy">
+    </div>
+    <figcaption>
+      <strong>Where patches go between CLIP layers 3 and 4.</strong>
+      Left: five regions sampled in each layer.
+      Right: the share of patches that move from each region A to each region B, for foreground and for background patches.
+    </figcaption>
+  </figure>
+
+  <div class="blog-prose">
+    <details class="blog-details">
+      <summary>Six example patches in CLIP and DINO</summary>
+      <figure class="blog-figure">
+        <div class="blog-scroll">
+          <img src="./static/images/blog/tsne_2model.jpg" alt="Two 2D maps, one for CLIP and one for DINO, with the paths of six patches from layer 3 to layer 11: person, horse, car, grass, road and sky." loading="lazy">
+        </div>
+        <figcaption>
+          <strong>Paths of six patches from layer 3 to the last layer.</strong>
+          Person, horse and car move to the upper part and stay there. Grass, road and sky move between the middle right and the left.
+          L3, L4 and so on mark the layer.
+        </figcaption>
+      </figure>
+    </details>
+  </div>
+</section>
+
+<!-- 9. Limits -->
+<section id="limits" class="blog-section">
+  <div class="blog-prose">
+    <h2>Limits</h2>
+
+    <h3>Alignment loses some information</h3>
+    <p>
+      The shared space does not keep everything a layer encodes. On PASCAL VOC, the score of CLIP layer 9 is 0.50
+      on the original features and 0.42 after alignment. Without the eigenvector term in training it is 0.38,
+      so the term recovers part of the loss, not all of it. The figure-ground score stays at 0.62.
+    </p>
+
+    <h3>The eigenvectors are approximate</h3>
+    <p>
+      To handle 7 million nodes, our solver gives up strict orthogonality of the eigenvectors.
+      It also needs a larger subset of nodes than the original Nyström method to keep the eigenvectors expressive.
+    </p>
+  </div>
+</section>
+
+<!-- 10. Takeaway -->
+<section id="takeaway" class="blog-section blog-takeaway">
+  <div class="blog-prose">
+    <h2>Takeaway</h2>
+    <ol>
+      <li>Models trained on captions, on self-distillation and on masked reconstruction arrive at the same figure-ground concept in their middle layers. In CLIP, object categories form a few layers later.</li>
+      <li>Layers can only be compared after translation into one shared space. Brain response works as the reference, because it spans all levels of vision and its regions have known roles.</li>
+      <li>In that space, one graph cut gives one coloring for every image, layer and model, and a patch can be followed from layer to layer.</li>
+    </ol>
+    <p>
+      This project is part of a line of work that uses the brain to interpret vision models.
+      <a href="https://huzeyann.github.io/brain-decodes-deep-nets" target="_blank">Brain Decodes Deep Nets</a>
+      did this at the level of layers, and AlignedCut does it at the level of hidden units.
+      The spectral clustering built here, with its Nyström-like approximation, later became
+      <a href="https://ncut-pytorch.readthedocs.io/" target="_blank">ncut-pytorch</a>,
+      a library that runs Normalized Cut on the features of any model.
+    </p>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{yang2024alignedcut,
+      title={AlignedCut: Visual Concepts Discovery on Brain-Guided Universal Feature Space},
+      author={Huzheng Yang and James Gee and Jianbo Shi},
+      year={2024},
+      eprint={2406.18344},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2406.18344},
+}
+</code></pre>
+  </div>
+</section>
+
 
 <script>
 (function() {
@@ -429,4 +788,3 @@
 </script>
 </body>
 </html>
-

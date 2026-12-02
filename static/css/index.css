@@ -302,3 +302,530 @@ html {
 section[id], div[id] {
   scroll-margin-top: 80px;
 }
+
+
+/* ------------------------------------------------------------------ */
+/* Blog layout: narrow text column, captioned figures, folded details  */
+/* ------------------------------------------------------------------ */
+.blog-section {
+  padding: 3.5rem 1.5rem 1rem;
+}
+
+.blog-prose {
+  max-width: 44rem;
+  margin: 0 auto;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #2b2b2b;
+  text-align: left;
+}
+
+.blog-prose h2 {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #1a1a1a;
+  margin: 0 0 1.25rem;
+}
+
+.blog-prose h3 {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1a1a1a;
+  margin: 2.25rem 0 0.75rem;
+}
+
+.blog-prose p,
+.blog-prose ul,
+.blog-prose ol {
+  margin-bottom: 1.1rem;
+}
+
+.blog-prose ol,
+.blog-prose ul {
+  margin-left: 1.5rem;
+}
+
+.blog-prose ul {
+  list-style: disc;
+}
+
+.blog-prose li + li {
+  margin-top: 0.5rem;
+}
+
+.blog-kicker {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+  margin-bottom: 0.4rem;
+}
+
+.blog-lead {
+  font-size: 1.25rem;
+  line-height: 1.65;
+}
+
+.blog-note {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #666;
+  border-left: 3px solid #e3e3e3;
+  padding-left: 1rem;
+}
+
+.blog-figure {
+  max-width: 60rem;
+  margin: 2rem auto 2.25rem;
+  text-align: center;
+}
+
+.blog-figure.is-text-width {
+  max-width: 44rem;
+}
+
+.blog-figure.is-narrow {
+  max-width: 32rem;
+}
+
+.blog-figure img,
+.blog-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.blog-figure figcaption {
+  max-width: 44rem;
+  margin: 0.85rem auto 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #5a5a5a;
+  text-align: left;
+}
+
+.blog-figure figcaption strong {
+  color: #2b2b2b;
+}
+
+.blog-figure-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+
+details.blog-details {
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 1.25rem;
+  margin: 1rem 0;
+}
+
+details.blog-details > summary {
+  cursor: pointer;
+  padding: 0.9rem 0;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+details.blog-details[open] > summary {
+  border-bottom: 1px solid #eee;
+  margin-bottom: 1rem;
+}
+
+details.blog-details .blog-figure {
+  margin: 1.25rem auto 1.5rem;
+}
+
+/* Result tables */
+.blog-table-wrap {
+  max-width: 44rem;
+  margin: 1.5rem auto 2rem;
+  overflow-x: auto;
+}
+
+.blog-table-wrap table {
+  width: 100%;
+  font-size: 1rem;
+}
+
+.blog-table-wrap th,
+.blog-table-wrap td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.blog-table-wrap th:first-child,
+.blog-table-wrap td:first-child {
+  text-align: left;
+}
+
+.blog-table-wrap caption {
+  caption-side: bottom;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #5a5a5a;
+  padding-top: 0.75rem;
+  white-space: normal;
+}
+
+.blog-band {
+  background: #f5f5f5;
+  padding: 2.5rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.blog-takeaway {
+  background: #f4f7fb;
+  border-top: 1px solid #e1e8f2;
+  padding-bottom: 3rem;
+}
+
+/* Labeled panels inside one figure (opening example) */
+.grid-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-panel {
+  min-width: 0;
+}
+
+.panel-label {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #444;
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+
+.grid-panel.is-ours .panel-label {
+  color: #1b64be;
+}
+
+.blog-figure .blog-scroll img,
+.blog-figure img.is-plain {
+  border-radius: 0;
+}
+
+/* 3D embedding clip next to an example coloring */
+.blog-figure-row.is-color-row {
+  grid-template-columns: 1.15fr 1fr;
+}
+
+/* Language analogy: two small graphs side by side */
+.lang-panels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.lang-panel {
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.9rem 0.75rem 0.5rem;
+  min-width: 0;
+}
+
+.lang-panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lang-panel .chip {
+  fill: #f6f6f6;
+  stroke: #c9c9c9;
+  stroke-width: 1;
+}
+
+.lang-panel .chip-text {
+  font-family: 'Noto Sans', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif;
+  font-size: 15px;
+  fill: #1a1a1a;
+  text-anchor: middle;
+}
+
+.lang-panel .group-text {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  fill: #8a8a8a;
+  text-anchor: middle;
+}
+
+.lang-panel .edge {
+  stroke: #8a8a8a;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.lang-panel .dist-text {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  fill: #1a1a1a;
+}
+
+.lang-panel .dist-text.is-far {
+  fill: #b3261e;
+  font-size: 20px;
+  text-anchor: middle;
+}
+
+/* Channel alignment diagram: layers -> shared space -> brain */
+.align-diagram {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.align-stage {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #fff;
+  padding: 1rem 0.9rem;
+}
+
+.align-stage.is-shared {
+  border-color: #9dc8f7;
+  background: #f4f9ff;
+}
+
+.align-stage-label {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.align-stage-note {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #5a5a5a;
+}
+
+.align-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.align-chip {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: #2b2b2b;
+  background: #f1f1f1;
+  border-radius: 999px;
+  padding: 0.15rem 0.75rem;
+  white-space: nowrap;
+}
+
+.align-arrow {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: #5a5a5a;
+  max-width: 7.5rem;
+}
+
+.align-arrow::after {
+  content: "\2192";
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #2b2b2b;
+}
+
+/* Layer chart (drawn by static/js/index.js from the table below it) */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+.chart-key {
+  display: inline-block;
+  width: 18px;
+  border-top: 2px solid currentColor;
+  vertical-align: middle;
+  margin-right: 0.45rem;
+}
+
+.layer-chart {
+  position: relative;
+  width: 100%;
+  min-height: 12rem;
+  outline: none;
+}
+
+.layer-chart:focus-visible {
+  box-shadow: 0 0 0 2px #84b9f3;
+  border-radius: 4px;
+}
+
+.layer-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.layer-chart text {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background: #fff;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  padding: 0.45rem 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #666;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.chart-tooltip strong {
+  color: #191919;
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.35rem;
+}
+
+.chart-tooltip .chart-tooltip-title {
+  color: #191919;
+  font-weight: 600;
+}
+
+details.chart-table {
+  max-width: 44rem;
+  margin: 1rem auto 0;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+details.chart-table .blog-table-wrap {
+  margin: 0 0 1rem;
+}
+
+details.chart-table td,
+details.chart-table th {
+  font-variant-numeric: tabular-nums;
+}
+
+@media screen and (max-width: 768px) {
+  .blog-section {
+    padding: 2.5rem 1rem 0.5rem;
+  }
+
+  .blog-prose {
+    font-size: 1.05rem;
+  }
+
+  .blog-prose h2 {
+    font-size: 1.6rem;
+  }
+
+  .blog-figure-row,
+  .blog-figure-row.is-color-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Wide layer grids scroll sideways inside their figure */
+  .blog-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .blog-figure .blog-scroll img {
+    width: 640px;
+    max-width: none;
+  }
+
+  .lang-panels {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .align-diagram {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .align-arrow {
+    max-width: none;
+    flex-direction: row;
+    gap: 0.6rem;
+  }
+
+  .align-arrow::after {
+    content: "\2193";
+  }
+
+  .align-chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* One scrollable row of section links instead of several wrapped rows */
+  nav#toc-nav .toc-menu {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+  }
+
+  nav#toc-nav .toc-menu li {
+    flex: 0 0 auto;
+  }
+
+  nav#toc-nav .toc-menu li a {
+    white-space: nowrap;
+  }
+}
+
+/* Long formulas scroll sideways instead of widening the page */
+.blog-prose mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
